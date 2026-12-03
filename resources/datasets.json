@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "datasets": [
+    {
+      "name": "train",
+      "folder": "DIV2K_train_HR",
+      "count": 800,
+      "archive_url": "https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_train_HR.zip",
+      "source": "https://data.vision.ee.ethz.ch/cvl/DIV2K/"
+    },
+    {
+      "name": "val",
+      "folder": "DIV2K_valid_HR",
+      "count": 100,
+      "archive_url": "https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_HR.zip",
+      "source": "https://data.vision.ee.ethz.ch/cvl/DIV2K/"
+    },
+    {
+      "name": "cbsd68",
+      "folder": "CBSD68",
+      "count": 68,
+      "repository_commit": "e787f46df2f374ff3591186706229cb9a0591fea",
+      "source": "https://github.com/cszn/FFDNet/tree/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68",
+      "files": [
+        {
+          "name": "101085.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/101085.png",
+          "git_blob_sha1": "473fb1b57ebe080a9a5f3cb83a7239c9e2423abe"
+        },
+        {
+          "name": "101087.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/101087.png",
+          "git_blob_sha1": "defe8062f814813b70c750fa0aff4dee6d0e4267"
+        },
+        {
+          "name": "102061.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/102061.png",
+          "git_blob_sha1": "a7e48b2571ed97b2f705e8587d0cc1fec7966746"
+        },
+        {
+          "name": "103070.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/103070.png",
+          "git_blob_sha1": "69fffa6f6f3df3203ee7b63484ef074eb34bf8db"
+        },
+        {
+          "name": "105025.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/105025.png",
+          "git_blob_sha1": "a068db674fa2fe2cb7435cc2739d335ccb0ca264"
+        },
+        {
+          "name": "106024.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/106024.png",
+          "git_blob_sha1": "ee2d51baf6ecd4abfa174b862ef629b89852937e"
+        },
+        {
+          "name": "108005.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/108005.png",
+          "git_blob_sha1": "de49da3fc88d34633f3de2b5a3f3f92cb98cec2f"
+        },
+        {
+          "name": "108070.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/108070.png",
+          "git_blob_sha1": "458f0ca4429387dc09020843dd906d119420a775"
+        },
+        {
+          "name": "108082.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/108082.png",
+          "git_blob_sha1": "ccb098db5ebf0181760054f1d69a5d8990baaeea"
+        },
+        {
+          "name": "109053.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/109053.png",
+          "git_blob_sha1": "e30c6ca9f77a64ecbe7c9b3a8fa90c1cb36c8bfa"
+        },
+        {
+          "name": "119082.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/119082.png",
+          "git_blob_sha1": "95e77618aeaacaf0b5e78022656f0a7303d8bba9"
+        },
+        {
+          "name": "12084.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/12084.png",
+          "git_blob_sha1": "32d9c573ac584ce14c4cad67949f14538014d617"
+        },
+        {
+          "name": "123074.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/123074.png",
+          "git_blob_sha1": "0e75e7ea4002ed541b325674f832cd1941a08f4f"
+        },
+        {
+          "name": "126007.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/126007.png",
+          "git_blob_sha1": "6b522080b0cbb403db5bc56643cda74f627d5572"
+        },
+        {
+          "name": "130026.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/130026.png",
+          "git_blob_sha1": "3c5182bc234d0fe22d5a623d3961b7a60fdd356d"
+        },
+        {
+          "name": "134035.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/134035.png",
+          "git_blob_sha1": "168340c7c35971637d8e18fa52b06ad0614a3ce7"
+        },
+        {
+          "name": "14037.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/14037.png",
+          "git_blob_sha1": "2639cb73f2ddd80a6c0fb0ff4c98f316d18a903c"
+        },
+        {
+          "name": "143090.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/143090.png",
+          "git_blob_sha1": "e14d1baf5a43690e021580a76026b5b8b8120ce7"
+        },
+        {
+          "name": "145086.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/145086.png",
+          "git_blob_sha1": "521b84ebc567702e5b7b9d866015208f19dab81c"
+        },
+        {
+          "name": "147091.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/147091.png",
+          "git_blob_sha1": "3a99579fce9015c8adaa7c8e50e520f1b166b11d"
+        },
+        {
+          "name": "148026.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/148026.png",
+          "git_blob_sha1": "fba6b9d45eb994b7a5cb3280c8056b1de133b335"
+        },
+        {
+          "name": "148089.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/148089.png",
+          "git_blob_sha1": "117d6c008f7a092e3a734874bc909ca25314b37f"
+        },
+        {
+          "name": "157055.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/157055.png",
+          "git_blob_sha1": "9c9ba4185bf92a9c3a9b1355529506ed2110bb73"
+        },
+        {
+          "name": "159008.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/159008.png",
+          "git_blob_sha1": "04a42cfddb66213d01814df1d440dddb84474ec1"
+        },
+        {
+          "name": "160068.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/160068.png",
+          "git_blob_sha1": "603cc43649928e07a15a64cca11f00bd40c39e90"
+        },
+        {
+          "name": "16077.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/16077.png",
+          "git_blob_sha1": "3aecaab9b7b960cef4e67d9b479c5ef78499dae9"
+        },
+        {
+          "name": "163085.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/163085.png",
+          "git_blob_sha1": "bb8821fd2ad1fff253db3d05b27bd1dce6558627"
+        },
+        {
+          "name": "167062.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/167062.png",
+          "git_blob_sha1": "489084fabe76b1c7c61054359a8a8a7ed6f9b34d"
+        },
+        {
+          "name": "167083.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/167083.png",
+          "git_blob_sha1": "07a0c457b1c6991938b6f2d85cf4873d73bd2fb2"
+        },
+        {
+          "name": "170057.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/170057.png",
+          "git_blob_sha1": "c51138fce34d1ca9783d3423f1f35eb86f9aa7a2"
+        },
+        {
+          "name": "175032.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/175032.png",
+          "git_blob_sha1": "60e2f7ef05d0203455b7a6e082331a7c52446ce7"
+        },
+        {
+          "name": "175043.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/175043.png",
+          "git_blob_sha1": "61b5a111d2c32f34ec45954c30e0277152a2cd67"
+        },
+        {
+          "name": "182053.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/182053.png",
+          "git_blob_sha1": "513bb89a3f232c633557d17610f71c6805260144"
+        },
+        {
+          "name": "189080.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/189080.png",
+          "git_blob_sha1": "586c51124c6338b7f7dfce93b58b2bc20750f00d"
+        },
+        {
+          "name": "19021.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/19021.png",
+          "git_blob_sha1": "e462a65747c27fedc2b2345210d5de46789f46b4"
+        },
+        {
+          "name": "196073.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/196073.png",
+          "git_blob_sha1": "7048b57aca195f8de9b0cc11fb7a9193aa449b43"
+        },
+        {
+          "name": "197017.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/197017.png",
+          "git_blob_sha1": "dea1196af75de177cc9f0274d90b0bc0bf41bbf2"
+        },
+        {
+          "name": "208001.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/208001.png",
+          "git_blob_sha1": "93ae00515290c86a129e4a725fcdb7234d71026b"
+        },
+        {
+          "name": "210088.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/210088.png",
+          "git_blob_sha1": "2ae60e01693a4e18516650d4eb24cea9a4586dd4"
+        },
+        {
+          "name": "21077.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/21077.png",
+          "git_blob_sha1": "f2390b09b32df31895221db2cc48de8b72666a1f"
+        },
+        {
+          "name": "216081.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/216081.png",
+          "git_blob_sha1": "3d940e2274d2b502da0437f42c670bdbe5e04954"
+        },
+        {
+          "name": "219090.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/219090.png",
+          "git_blob_sha1": "a2a5abf1e351594e36a98c5a96757919547043ad"
+        },
+        {
+          "name": "220075.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/220075.png",
+          "git_blob_sha1": "e695206eef3c16fed01620f7913d5a5210cb437e"
+        },
+        {
+          "name": "223061.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/223061.png",
+          "git_blob_sha1": "57473a46d4968e15d3ff059a0eafaa9dc35937cd"
+        },
+        {
+          "name": "227092.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/227092.png",
+          "git_blob_sha1": "c1469e5fa919a11fe060e2d65f4614ede212eda2"
+        },
+        {
+          "name": "229036.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/229036.png",
+          "git_blob_sha1": "f1eb526b6f49ffb844eedf7e3122e5a2d502297e"
+        },
+        {
+          "name": "236037.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/236037.png",
+          "git_blob_sha1": "a2318dda5d6fa28ef99b4a03d4dba1d866bb543b"
+        },
+        {
+          "name": "24077.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/24077.png",
+          "git_blob_sha1": "729054c3f53bbc68a8fb5a443e9b52e4953de185"
+        },
+        {
+          "name": "241004.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/241004.png",
+          "git_blob_sha1": "140882ebc2f84e74f7080ba1e09ec270332cb868"
+        },
+        {
+          "name": "241048.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/241048.png",
+          "git_blob_sha1": "371b646c44a07ad543d1d348d6ec7232bb6c74bb"
+        },
+        {
+          "name": "253027.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/253027.png",
+          "git_blob_sha1": "3c72fd46ded45f3b48c42e6fd4fbb9e806de6d69"
+        },
+        {
+          "name": "253055.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/253055.png",
+          "git_blob_sha1": "0589e32953b5c2e39083deb9d84f8941ecdcf9b8"
+        },
+        {
+          "name": "260058.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/260058.png",
+          "git_blob_sha1": "c0e51251a4929b706ad4d0f59797826dd4bb31bd"
+        },
+        {
+          "name": "271035.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/271035.png",
+          "git_blob_sha1": "fc195f5ad1a50511cfd6f7476a8b5b728943623f"
+        },
+        {
+          "name": "285079.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/285079.png",
+          "git_blob_sha1": "66d0b67ed8e5d408fa38bc0409e5694b49853b1f"
+        },
+        {
+          "name": "291000.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/291000.png",
+          "git_blob_sha1": "4dd24bd1c936b7d894a4d256816b6a943875b75e"
+        },
+        {
+          "name": "295087.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/295087.png",
+          "git_blob_sha1": "11d144a3aa1291578b293c4a7c7a993cec19d3f9"
+        },
+        {
+          "name": "296007.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/296007.png",
+          "git_blob_sha1": "14f77e79aad8dfcc59bc69c130a36042d4382830"
+        },
+        {
+          "name": "296059.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/296059.png",
+          "git_blob_sha1": "9b250c5545ba82f4834f95d91f6c8ba6fdbcdabd"
+        },
+        {
+          "name": "299086.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/299086.png",
+          "git_blob_sha1": "c2bfd2e898b37a702874691703f86690ccfb7b0b"
+        },
+        {
+          "name": "300091.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/300091.png",
+          "git_blob_sha1": "4e5796ec4c33cfd7f49d82c1639431c39cae49d9"
+        },
+        {
+          "name": "302008.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/302008.png",
+          "git_blob_sha1": "6a18f841b13fb69ea5c5069fc751535c0584d5ae"
+        },
+        {
+          "name": "304034.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/304034.png",
+          "git_blob_sha1": "bbf21c7daa16e87c7990cab663070af49a3f628e"
+        },
+        {
+          "name": "304074.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/304074.png",
+          "git_blob_sha1": "5573374275890e63a42908f58e7940394fd0ccd9"
+        },
+        {
+          "name": "306005.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/306005.png",
+          "git_blob_sha1": "1b7d80f038f25597427757dca4d49fc3021be076"
+        },
+        {
+          "name": "3096.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/3096.png",
+          "git_blob_sha1": "a93669bf9bf0fe9db72f2062fd515f86269f773a"
+        },
+        {
+          "name": "33039.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/33039.png",
+          "git_blob_sha1": "2a8a208f9d3a0343d0ecb67bc2a017207510eabe"
+        },
+        {
+          "name": "351093.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/CBSD68/351093.png",
+          "git_blob_sha1": "b954e030e6cf5dda735540af009831da00d7e160"
+        }
+      ]
+    },
+    {
+      "name": "kodak24",
+      "folder": "Kodak24",
+      "count": 24,
+      "repository_commit": "e787f46df2f374ff3591186706229cb9a0591fea",
+      "source": "https://github.com/cszn/FFDNet/tree/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24",
+      "files": [
+        {
+          "name": "kodim01.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim01.png",
+          "git_blob_sha1": "8bd7aa6a3870b8e6ef5410a04b0e43e8f9ecc9fe"
+        },
+        {
+          "name": "kodim02.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim02.png",
+          "git_blob_sha1": "608fd7083f69f8f4d7957504e4e94d99a99022fc"
+        },
+        {
+          "name": "kodim03.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim03.png",
+          "git_blob_sha1": "506e9688f3739f7fce8d1587932c517916e67279"
+        },
+        {
+          "name": "kodim04.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim04.png",
+          "git_blob_sha1": "d8896c653c76bafd8771a32838adb08c64d531ac"
+        },
+        {
+          "name": "kodim05.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim05.png",
+          "git_blob_sha1": "98d98621783946ea89443145298c87b72884bcd7"
+        },
+        {
+          "name": "kodim06.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim06.png",
+          "git_blob_sha1": "53776f72f9699b95ef204a405ba3970007be4c7a"
+        },
+        {
+          "name": "kodim07.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim07.png",
+          "git_blob_sha1": "5a2ef870b728d8de1eafd6fd034a65fe5464d035"
+        },
+        {
+          "name": "kodim08.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim08.png",
+          "git_blob_sha1": "d2b6c94727b579c83ab60d89d11293be141324a6"
+        },
+        {
+          "name": "kodim09.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim09.png",
+          "git_blob_sha1": "b1711dd018ca70b1e8317f5244edd759e4d5548e"
+        },
+        {
+          "name": "kodim10.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim10.png",
+          "git_blob_sha1": "909b96572d9f8379195bdbd3f32f85a0db02319a"
+        },
+        {
+          "name": "kodim11.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim11.png",
+          "git_blob_sha1": "b329d635bb86cee34a9e49ff7589241ad3e0d1eb"
+        },
+        {
+          "name": "kodim12.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim12.png",
+          "git_blob_sha1": "cf152e16dd5d96dfed0d9103ab40bacb741ec5e0"
+        },
+        {
+          "name": "kodim13.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim13.png",
+          "git_blob_sha1": "b03a38b3ae5a02a1708fa712bb0f7e3d30121e06"
+        },
+        {
+          "name": "kodim14.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim14.png",
+          "git_blob_sha1": "462e93ae631d087b9ed16ee346d28b0932eb7b90"
+        },
+        {
+          "name": "kodim15.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim15.png",
+          "git_blob_sha1": "989d5fb4b35790a58013cf4b48337f866bc1c71f"
+        },
+        {
+          "name": "kodim16.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim16.png",
+          "git_blob_sha1": "437303f206a16b6b43455cc71747ae3d4e8cc551"
+        },
+        {
+          "name": "kodim17.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim17.png",
+          "git_blob_sha1": "052076eebdd2854a79f0e2d7e59cf864815b82ca"
+        },
+        {
+          "name": "kodim18.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim18.png",
+          "git_blob_sha1": "433e89d0b9c49c7128d1fef51e23ff49b79923bf"
+        },
+        {
+          "name": "kodim19.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim19.png",
+          "git_blob_sha1": "f6abd0d5f2b54ad743609b2642746bdce7d2747c"
+        },
+        {
+          "name": "kodim20.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim20.png",
+          "git_blob_sha1": "05e9d152165858ce748466fdb0038c5bc5e7db8c"
+        },
+        {
+          "name": "kodim21.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim21.png",
+          "git_blob_sha1": "f8ad2785101d7ebc089e137fd6c7fc087797516d"
+        },
+        {
+          "name": "kodim22.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim22.png",
+          "git_blob_sha1": "ece60cc645f520896b3eedf0f5cbe5d3324d2b5b"
+        },
+        {
+          "name": "kodim23.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim23.png",
+          "git_blob_sha1": "d13d9a1a82370e4fe3b662a1d2e49f135ffe85e7"
+        },
+        {
+          "name": "kodim24.png",
+          "url": "https://raw.githubusercontent.com/cszn/FFDNet/e787f46df2f374ff3591186706229cb9a0591fea/testsets/Kodak24/kodim24.png",
+          "git_blob_sha1": "87c00fc5ec2d1820dd9cee60aee1df88e917c7aa"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Install PyTorch separately from its official CUDA/CPU wheel index; see SETUP.bat.
+numpy==1.26.4
+Pillow==11.3.0
+scikit-image==0.24.0
+matplotlib==3.9.4
