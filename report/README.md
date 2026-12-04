@@ -20,6 +20,8 @@ Source templates start with seven main-content pages and put references on the f
 
 The draft fills configured architecture/training settings, dataset counts when recorded, measured PSNR/SSIM, the factorial ablation, training/runtime information, optional latency and sigma-robustness results, matched crops and 10 cited references. A decrease is reported as a decrease. Missing scores are `--`, not zeros or literature numbers. Cached export/metric hashes and protocol identities are checked before using results. Copied laptop paths are resolved to the current result directory.
 
+Main tables retain every scheduled training seed. Factorial ablations use only seeds shared by A/B/C/D: the first seed in economy mode, all shared seeds in full mode. The ablation captions identify these seeds so unbalanced group means are not mistaken for matched comparisons. Export also verifies each test checkpoint, evaluation identity and prediction image inventory/hash before regenerating figures.
+
 Rebuilding an initial draft does not rerun training or evaluation. Reporting has no dependency on torch for the source-only path and does not alter the training code fingerprint. A failed compilation keeps the TeX sources and clears the current PDF verification receipt, even if an older PDF remains present.
 
 Use `results/exports/report_notes.md`, `summary.csv`, `per_image.csv`, `paired_differences.json`, `loss.png`, `ablation.png`, and the two matched comparison figures as evidence. Inspect the figures yourself and explain both improvements and failures. The automatic notes contain measurements and interpretation prompts, not invented conclusions.

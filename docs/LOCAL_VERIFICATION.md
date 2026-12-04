@@ -17,3 +17,11 @@ No full DIV2K training or RTX 4060 performance measurement was performed for the
 - Both a source-only draft and a clearly marked synthetic-results draft compiled with the pinned official CVPR style to 7 main-content pages plus 1 reference page. Every rendered page was visually checked; no overfull/underfull boxes or undefined references were reported.
 - Tests reject altered metric/export evidence, retain negative results, preserve manually edited sections/analysis notes, handle copied result paths, protect the official style and retain sources when compilation fails.
 - Reporting does not change the content fingerprint of training modules. Group names, IDs, contributions and qualitative conclusions remain review items until actual authors provide them.
+
+## Logic review corrections, December 4, 2026
+
+- Reproduced five failing regressions before the fixes: unbalanced economy-mode ablation, changed prediction image, missing render inventory, wrong checkpoint and mismatched dataset identity.
+- Factorial ablation tables now use only training seeds common to A/B/C/D. Main result tables still summarize every scheduled seed. Regression cases demonstrate that an apparent positive group-mean difference can coexist with a negative difference for the paired seed, and that full mode retains all shared seeds.
+- Export now checks model checkpoint hashes, complete training identities, frozen test settings, data identities and all expected prediction PNG hashes before writing tables or figures.
+- All 35 regression tests passed, including exact CPU checkpoint resume and the source-only report without torch. A fresh full synthetic CPU smoke passed from preparation through report generation.
+- The updated synthetic report compiled with seven body pages and no overfull boxes. Training modules and evaluation modules are byte-identical to the previous revision, so these reporting/export fixes do not require retraining or reevaluation of intact results. Formal RTX 4060 training quality and speed are still to be measured on the target laptop.

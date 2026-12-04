@@ -3,9 +3,10 @@ import csv
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from .common import read_json, atomic_json, digest
+from .common import read_json, atomic_json, digest, evaluation_code_hash
 from .data import rgb, FixedNoise
-from .experiment import load_protocol
+from .experiment import load_protocol, model_config
+from .train import complete_matches, run_identity
 
 
 def csv_file(path, rows):
@@ -28,6 +29,39 @@ def panels(images, labels, path, columns=4, cell=(250, 220)):
     sheet.save(path)
 
 
+def verify_test_result(record, name, cfg, manifest, p, protocol):
+    """Reject mixed metrics or altered visual evidence before writing any exports."""
+    method = name.lower() if name in ('NOISY', 'NLM') else 'model'
+    expected = dict(protocol_sha256=protocol['protocol_sha256'], data_sha256=manifest['data_sha256'],
+        synthetic=manifest['synthetic'], method=method, mode='oracle', datasets=['cbsd68', 'kodak24'],
+        sigmas=cfg['test_sigmas'], repeats=cfg['noise_repeats'], crop=None, count=None, save_images=True,
+        nlm_h=protocol['nlm_h'] if method == 'nlm' else None, edge_threshold=cfg['edge_threshold'],
+        flat_threshold=cfg['flat_threshold'], metric_policy=protocol['metric_policy'],
+        evaluation_code_sha256=evaluation_code_hash())
+    identity = record['identity']
+    if any(identity.get(key) != value for key, value in expected.items()):
+        raise ValueError('Test result identity mismatch: '+name)
+    checkpoint_sha = None
+    if method == 'model':
+        item = next(item for item in protocol['runs'] if item['name'] == name)
+        directory = p['work_root']/'formal'/name
+        training_identity = run_identity(model_config(cfg, item['label'], protocol['gradient_weight']), manifest, item['seed'])
+        if not complete_matches(directory, training_identity):
+            raise ValueError('Finish scheduled training before exporting: '+name)
+        checkpoint_sha = read_json(directory/'complete.json')['final_sha256']
+    if identity.get('checkpoint_sha256') != checkpoint_sha:
+        raise ValueError('Test checkpoint mismatch: '+name)
+    expected_files = {f"images/{dataset}/{row['id']}.png" for dataset in ('cbsd68', 'kodak24')
+        for row in manifest['splits'][dataset]} if 25. in cfg['test_sigmas'] else set()
+    if set(record.get('files', {})) != expected_files:
+        raise ValueError('Evaluation render inventory is incomplete: '+name)
+    folder = p['output_root']/'test'/name
+    for relative, sha in record['files'].items():
+        path = folder/relative
+        if not path.is_file() or digest(path) != sha:
+            raise ValueError('Evaluation render changed: '+str(path))
+
+
 def export_results(cfg, manifest, p):
     protocol = load_protocol(cfg, manifest, p)
     folder = p["output_root"]/"exports"; folder.mkdir(parents=True, exist_ok=True)
@@ -35,7 +69,7 @@ def export_results(cfg, manifest, p):
     for name in ["NOISY", "NLM", *[r["name"] for r in protocol["runs"]]]:
         path = p["output_root"]/"test"/name/"metrics.json"
         record = read_json(path)
-        if record["identity"]["protocol_sha256"] != protocol["protocol_sha256"]: raise ValueError("Stale result protocol")
+        verify_test_result(record, name, cfg, manifest, p, protocol)
         raw[name] = record; input_hashes[str(path)] = digest(path)
         per_image.extend(dict(run=name, **row) for row in record["per_image"])
     groups = {}

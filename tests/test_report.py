@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -36,27 +37,38 @@ class ReportTests(unittest.TestCase):
     def build(self, **kwargs):
         return build_report(self.project, self.cfg, self.p, **kwargs)
 
-    def evidence(self, synthetic=True):
-        run_names = [label+"_seed42" for label in 'ABCD']
+    def evidence(self, synthetic=True, scores=None):
+        scores = scores or {}
+        scheduled = [dict(name=f'{label}_seed{seed}', label=label, seed=seed)
+            for label in 'ABCD'
+            for seed in (self.cfg['seeds'] if self.cfg['seed_policy']=='full' or label in 'AD' else self.cfg['seeds'][:1])]
+        run_names = [item['name'] for item in scheduled]
         protocol = dict(config=self.cfg, data_sha256="UNIT-TEST-FIXTURE", synthetic=synthetic,
-            gradient_weight=.05, runs=[dict(name=name,label=name[0],seed=42) for name in run_names])
+            gradient_weight=.05, runs=scheduled)
         protocol['protocol_sha256'] = fingerprint(protocol)
         atomic_json(self.p['work_root']/"protocol.json",protocol)
-        inputs, rows = {}, []
+        inputs, groups = {}, {}
         for name in ['NOISY','NLM',*run_names]:
             method = name.split('_seed')[0]
             # A deliberate D decline verifies that a report does not assume success.
-            value = 19.5 if method=='D' else 20.
+            value = scores.get(name, 19.5 if method=='D' else 20.)
             means=[]
             for dataset in ('cbsd68','kodak24'):
                 values=dict(dataset=dataset,sigma=25.,psnr=value,ssim=.8,edge_mae=.02,flat_std=.01,flat_bias=.0)
                 means.append(values)
-                rows.append(dict(**values,method=method,training_runs=1,images=2,
-                    **{key+'_seed_std':None for key in ('psnr','ssim','edge_mae','flat_std','flat_bias')}))
+                groups.setdefault((method,dataset), []).append(values)
             record=dict(identity=dict(protocol_sha256=protocol['protocol_sha256'],data_sha256=protocol['data_sha256'],
                 synthetic=synthetic,checkpoint_sha256="TEST",mode='oracle'),means=means)
             path=self.p['output_root']/"test"/name/"metrics.json"
             atomic_json(path,record);inputs[str(path)]=digest(path)
+        rows = []
+        for (method,dataset), values in sorted(groups.items()):
+            row = dict(method=method,dataset=dataset,sigma=25.,training_runs=len(values),images=2)
+            for key in ('psnr','ssim','edge_mae','flat_std','flat_bias'):
+                numbers = [item[key] for item in values]
+                row[key] = statistics.mean(numbers)
+                row[key+'_seed_std'] = statistics.stdev(numbers) if len(numbers)>1 else None
+            rows.append(row)
         exports=self.p['output_root']/"exports"
         atomic_json(exports/'summary.json',dict(rows=rows,synthetic=synthetic,protocol_sha256=protocol['protocol_sha256']))
         provenance=dict(inputs=inputs,files={'summary.json':digest(exports/'summary.json')},protocol_sha256=protocol['protocol_sha256'])
@@ -95,6 +107,27 @@ class ReportTests(unittest.TestCase):
         path=self.p['output_root']/'exports/summary.json'
         record=read_json(path);record['rows'][0]['psnr']=50.;atomic_json(path,record)
         with self.assertRaisesRegex(ValueError,'Export changed'):self.build()
+
+    def test_economy_ablation_uses_common_seeds_instead_of_unbalanced_means(self):
+        self.cfg['seeds'] = [42,43]
+        self.evidence(scores={'A_seed43':40., 'D_seed43':50.})
+        self.build()
+        # Main table retains all runs: A=30, D=34.75. The matched seed says D-A=-0.5.
+        main = (self.output/'generated/main_results.tex').read_text()
+        self.assertIn('30.00 / 0.800',main)
+        self.assertIn('34.75 / 0.800',main)
+        ablation = (self.output/'generated/ablation.tex').read_text()
+        self.assertIn('Matched training seeds: 42',ablation)
+        self.assertIn('D & 1 & -0.500',ablation)
+        self.assertNotIn('4.750',ablation)
+
+    def test_full_ablation_uses_all_shared_seeds(self):
+        self.cfg.update(seeds=[42,43], seed_policy='full')
+        self.evidence(scores={'A_seed43':40., 'D_seed43':50.})
+        self.build()
+        ablation = (self.output/'generated/ablation.tex').read_text()
+        self.assertIn('Matched training seeds: 42, 43',ablation)
+        self.assertIn('D & 2 & 4.750',ablation)
 
     def test_modified_metric_inputs_are_rejected(self):
         self.evidence()

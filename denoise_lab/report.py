@@ -177,6 +177,39 @@ def compact_comparison(exports, figures, dataset, inputs):
     return dict(filename=filename, image_id=selected, is_worst=dataset == "cbsd68")
 
 
+def matched_ablation(evidence, dataset, sigma=25.):
+    """Use the same training seeds for every factorial comparison, even in economy mode."""
+    if not evidence['summary']:
+        return [], [[method, '--', '--', '--'] for method in 'ABCD']
+    runs = evidence['protocol']['runs']
+    seed_sets = [{item['seed'] for item in runs if item['label'] == method} for method in 'ABCD']
+    seeds = sorted(set.intersection(*seed_sets))
+    if not seeds:
+        raise ValueError('No common training seeds for the factorial ablation')
+    scores = {}
+    for method in 'ABCD':
+        selected = [item for item in runs if item['label'] == method and item['seed'] in seeds]
+        values = []
+        for item in selected:
+            matches = [row for row in evidence['raw'][item['name']]['means']
+                if row['dataset'] == dataset and row['sigma'] == sigma]
+            if len(matches) != 1:
+                # A custom protocol can omit sigma=25. Do not substitute another noise level.
+                if not matches and sigma not in evidence['protocol']['config']['test_sigmas']:
+                    return seeds, [[label, '--', '--', '--'] for label in 'ABCD']
+                raise ValueError('Missing or duplicate matched ablation measurement')
+            values.append(matches[0])
+        scores[method] = {key: statistics.mean([value[key] for value in values])
+            if all(value[key] is not None for value in values) else None for key in ('psnr', 'edge_mae')}
+    baseline = scores['A']['psnr']
+    rows = []
+    for method in 'ABCD':
+        score = scores[method]
+        delta = score['psnr']-baseline if score['psnr'] is not None and baseline is not None else None
+        rows.append([method, str(len(seeds)), number(delta), number(score['edge_mae'], 4)])
+    return seeds, rows
+
+
 def generated_sections(cfg, team, evidence, output, notes, inputs):
     summary, protocol = evidence["summary"], evidence["protocol"]
     rows = summary["rows"] if summary else []
@@ -256,13 +289,9 @@ def generated_sections(cfg, team, evidence, output, notes, inputs):
         sections["result_interpretation"] = review("Quantitative results are pending; unavailable entries are not zero scores.")
     sections["ablation"] = ""
     for dataset, label in (("cbsd68", "CBSD68"), ("kodak24", "Kodak24")):
-        data = []
-        baseline = lookup.get((dataset, 25., "A"))
-        for method in ("A", "B", "C", "D"):
-            row = lookup.get((dataset, 25., method))
-            delta = row["psnr"]-baseline["psnr"] if row and baseline and row["psnr"] is not None and baseline["psnr"] is not None else None
-            data.append([method, str(row["training_runs"]) if row else "--", number(delta), number(row["edge_mae"], 4) if row else "--"])
-        sections["ablation"] += table(label+r" at $\sigma=25$: group-mean change from A and edge error. Lower edge MAE is better.",
+        matched_seeds, data = matched_ablation(evidence, dataset)
+        seed_note = " Matched training seeds: "+", ".join(map(str, matched_seeds))+"." if matched_seeds else ""
+        sections["ablation"] += table(label+r" at $\sigma=25$: change from A and edge error using common seeds."+seed_note+" Lower edge MAE is better.",
             "tab:ablation"+dataset, "lrrr", ["Run", "Seeds", r"$\Delta$PSNR", "Edge MAE"], data)
     std_rows = [r for r in rows if r["sigma"] == 25. and r["method"] in ("A", "D")]
     sections["seed_uncertainty"] = " ".join(escape_tex(r["dataset"]+" "+r["method"]+": "+str(r["training_runs"])+" training run(s), PSNR seed SD "+number(r["psnr_seed_std"])+" dB.") for r in std_rows)+"\n" if std_rows else review("Seed variance is not measured yet.")
