@@ -1,0 +1,15 @@
+\section{Visual results and condition robustness}
+\input{generated/qualitative_cbsd68}
+\input{generated/qualitative_kodak24}
+
+The visual comparisons use the first configured training seed, noise level 25 and a fixed noise repetition. Each displayed group uses the same image crop for the clean reference, noisy input, A and D. The export records representative IDs and the image with the smallest D-minus-A PSNR change. When that change is positive it is the smallest gain, not an invented failure; when negative it is a recorded deterioration.
+
+\input{generated/qualitative_note}
+
+\subsection{Noise-level sensitivity}
+The oracle-noise experiment does not by itself establish blind real-image performance. The robustness stage supplies variant D with the true synthetic level, a Haar high-frequency MAD estimate~\cite{wavelet}, and levels shifted by $-20\%$ or $+20\%$. The estimator is restricted to the training noise range. Fine texture can influence this estimate; the experiment should examine its consequences rather than assume it is accurate.
+
+\input{generated/robustness}
+\input{generated/robustness_note}
+
+Displayed PNGs are quantized for presentation. Quantitative measurements use the saved floating-point inference path, so image-file compression or an enlarged crop is not a new metric computation. Additional examples can be added by editing this section, while the automatically generated tables remain tied to their evidence files.

@@ -1,0 +1,15 @@
+\section{Quantitative results}
+\input{generated/main_results}
+\input{generated/result_interpretation}
+
+\paragraph{Reading the metrics.}
+Higher PSNR and SSIM indicate closer agreement with the clean target under the declared protocol. They do not certify recovery of every fine structure. A change can improve average pixel error while weakening a narrow edge, or reduce visible noise while altering a fine repetitive texture. The tables must therefore be read with the matched qualitative evidence and region-specific metrics.
+
+The learned variants have identical iteration budgets but may differ in parameter count and conditioning information. A favorable comparison against the noisy input establishes a useful restoration effect only on the evaluated setting; the comparison with a trained baseline is needed to assess the proposed adaptation. The NLM reference gives an additional point on the smoothing/detail trade-off, with a different computational implementation.
+
+\input{generated/score_figure}
+
+\paragraph{Uncertainty and negative findings.}
+Standard deviations across training seeds are distinct from variability across images or sampled noise. Groups with one training seed have no estimate of training-seed variance. Paired image bootstrap intervals, where available, describe the mean image difference for the stated paired seed and noise level. They are not evidence from additional independently trained models. Small gains must be discussed with these limits, and decreases must remain visible in both the table and the written conclusion.
+
+\input{generated/quantitative_note}

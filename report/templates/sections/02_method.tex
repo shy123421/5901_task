@@ -1,0 +1,29 @@
+\section{Related work and method}
+Classical non-local means~\cite{nlm} averages related patches, while BM3D~\cite{bm3d} exploits grouped patch structure. DnCNN~\cite{dncnn} learns a noise residual through a convolutional network. FFDNet~\cite{ffdnet} makes noise-level information explicit. Larger restoration architectures such as Restormer~\cite{restormer} offer a different capacity and computational regime; they are context here, not additional implementations evaluated in this project.
+
+\subsection{Shared residual backbone}
+The network predicts $r_\theta(y,s)$ and restores
+\begin{equation}
+\hat x=y-r_\theta(y,s).
+\end{equation}
+The blind version omits $s$. Our configuration has \BackboneDepth{} layers and \FeatureChannels{} intermediate channels, $3\times3$ convolutions, a ReLU after the first layer, BatchNorm/ReLU intermediate blocks, and a three-channel final residual prediction. These are project settings rather than a claim that every color-model setting of the original paper is reproduced.
+
+\subsection{Noise-level conditioning}
+For conditional variants, a small MLP maps $s=\sigma/255$ to channel-wise affine parameters, following the general FiLM idea~\cite{film}. At the selected intermediate blocks we apply
+\begin{equation}
+h'=(1+\gamma(s))\odot h+\beta(s).
+\end{equation}
+Modulation follows BatchNorm and precedes ReLU, so the condition is not immediately removed by normalization. The final MLP layer starts at zero, making modulation initially the identity. Shared convolutional weights are initialized identically across variants, and model construction does not alter the independent data/noise random streams.
+
+\subsection{Clean-target detail supervision}
+Let $S$ denote fixed horizontal and vertical Sobel filters, with coefficients divided by eight and reflection boundaries. The training objective is
+\begin{align}
+\mathcal L_{\mathrm{pix}}&=\operatorname{mean}(\hat x-x)^2,\\
+\mathcal L_{\mathrm{grad}}&=\operatorname{mean}|S\hat x-Sx|,\\
+\mathcal L&=\mathcal L_{\mathrm{pix}}+\lambda\mathcal L_{\mathrm{grad}}.
+\end{align}
+The reference gradient is computed from the clean target, not the noisy input. The penalty may emphasize useful boundaries, but it may also change the fit in smooth or textured regions. Its value must be judged experimentally. The recorded selected weight is \SelectedLambda{}; selection uses validation images only.
+
+\subsection{Controlled variants}
+\input{generated/variants}
+All formal variants use the same image split, sampled patches, augmentation sequence, noise realizations, backbone initialization rule and iteration budget. Non-local means is an auxiliary CPU reference with validation-selected smoothing parameters; its use of known $\sigma$ is also disclosed. Comparing that CPU time with GPU network latency alone would not isolate algorithmic efficiency.

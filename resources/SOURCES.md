@@ -10,4 +10,6 @@
 
 Group work implemented here: deterministic source-image splits and clean patch caching; condition modulation after BatchNorm; a clean-target Sobel loss; validation-only hyperparameter selection; a fixed-budget 2x2 ablation; persistent floating-point test noise; checkpoint resumption; measured exports and provenance checks. Report these as adaptations and implementation, not a new state-of-the-art claim.
 
+The report generator bundles the unmodified official CVPR author-kit `cvpr.sty` at commit `7f4a6a18cf2f4b283560fb92aced3137af65bc9f`. Upstream notices, README and source URL are preserved in `report/templates/vendor/`. Source generation uses an editable draft plus verified generated measurements; it does not invent a finished paper or author contributions.
+
 Dataset files, pretrained weights and third-party source repositories are not included in Git. Preserve upstream notices and check upstream dataset terms before using or redistributing images. Code and writing were assisted by OpenAI Codex; disclose this according to your course policy.

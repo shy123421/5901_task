@@ -13,6 +13,7 @@ def smoke(project, output, device):
     from .data import synthetic_dataset, prepare
     from .experiment import select_settings, freeze_protocol, train_all, evaluate_all
     from .export import export_results
+    from .report import build_report
     output = Path(output).resolve()
     if output.exists() and any(output.iterdir()): raise ValueError("Choose an empty --output for the synthetic smoke fixture")
     config = read_json(project/"configs/project.json")
@@ -28,6 +29,7 @@ def smoke(project, output, device):
     select_settings(config, manifest, p, device); freeze_protocol(config, manifest, p)
     train_all(config, manifest, p, device); evaluate_all(config, manifest, p, device, robustness=True)
     export_results(config, manifest, p)
+    build_report(project, config, p)
     atomic_json(output/"SMOKE_PASSED.json", dict(synthetic=True, not_course_results=True))
     print("Synthetic pipeline smoke passed. These are not research results.", flush=True)
 
@@ -45,7 +47,15 @@ def main():
     commands.add_parser("select"); commands.add_parser("freeze"); commands.add_parser("train")
     ev = commands.add_parser("evaluate"); ev.add_argument("--robustness", action="store_true")
     commands.add_parser("export"); commands.add_parser("benchmark")
+    report = commands.add_parser("report", help="Generate an editable initial CVPR LaTeX draft; no training required")
+    report.add_argument("--report-config", type=Path, default=Path("configs/report.json"))
+    report.add_argument("--output", type=Path)
+    report.add_argument("--compile", dest="compile_pdf", action="store_true")
+    report.add_argument("--compiler", type=Path)
     all_ = commands.add_parser("all"); all_.add_argument("--download", action="store_true"); all_.add_argument("--robustness", action="store_true")
+    all_.add_argument("--report-config", type=Path, default=Path("configs/report.json"))
+    all_.add_argument("--compile-report", action="store_true")
+    all_.add_argument("--compiler", type=Path)
     den = commands.add_parser("denoise")
     den.add_argument("--run", type=Path, required=True); den.add_argument("--input", type=Path, required=True)
     den.add_argument("--output", type=Path, required=True); den.add_argument("--sigma", type=float)
@@ -54,6 +64,11 @@ def main():
     project = args.project.resolve()
     config_path = (project/args.config).resolve()
     cfg = load_config(config_path); p = paths(cfg, project)
+    if args.action == "report":
+        from .report import build_report
+        build_report(project, cfg, p, team_path=project/args.report_config,
+            output=(project/args.output) if args.output else None, compile_pdf=args.compile_pdf, compiler=args.compiler)
+        return 0
     device = resolve_device(args.device)
     if args.action == "doctor":
         import torch
@@ -101,6 +116,9 @@ def main():
     if args.action in ("evaluate", "all"): evaluate_all(cfg, manifest, p, device, args.robustness)
     if args.action in ("export", "all"): export_results(cfg, manifest, p)
     if args.action in ("benchmark", "all"): benchmark_all(cfg, manifest, p, device)
+    if args.action == "all":
+        from .report import build_report
+        build_report(project, cfg, p, team_path=project/args.report_config, compile_pdf=args.compile_report, compiler=args.compiler)
 
 
 if __name__ == "__main__":

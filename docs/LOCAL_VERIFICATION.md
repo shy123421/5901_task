@@ -9,3 +9,11 @@ Checks completed against the implementation copied to `C:\5901\5901_task`:
 - PowerShell launchers passed syntax parsing. A real pinned CBSD68 RGB file was downloaded and verified against its Git blob hash. DIV2K train/validation archive URLs responded successfully to HEAD requests.
 
 No full DIV2K training or RTX 4060 performance measurement was performed for these software checks. Run the actual experiment on the intended laptop before claiming restoration quality or writing final scientific conclusions. Data, synthetic outputs, checkpoints and virtual environments are not part of the Git commit.
+
+## Report workflow verification, December 4, 2026
+
+- All 29 regression tests passed (17 existing experiment checks plus 12 report checks). The report-only CLI was also run with torch imports blocked, proving that a source-only initial draft does not need the training environment.
+- The full synthetic CPU smoke pipeline now includes generation of the initial LaTeX draft after the measured exports.
+- Both a source-only draft and a clearly marked synthetic-results draft compiled with the pinned official CVPR style to 7 main-content pages plus 1 reference page. Every rendered page was visually checked; no overfull/underfull boxes or undefined references were reported.
+- Tests reject altered metric/export evidence, retain negative results, preserve manually edited sections/analysis notes, handle copied result paths, protect the official style and retain sources when compilation fails.
+- Reporting does not change the content fingerprint of training modules. Group names, IDs, contributions and qualitative conclusions remain review items until actual authors provide them.

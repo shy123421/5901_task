@@ -2,14 +2,14 @@
 
 面向 **原生 Windows + RTX 4060 Laptop 8 GB** 的图像去噪课程项目：DnCNN 风格基线、噪声条件 FiLM、干净目标 Sobel 损失，以及可复现的 2×2 消融。代码不依赖 Visual Studio、nvcc 或自定义 CUDA/C++ 扩展。
 
-这是可运行的实验代码，**不是已完成的实验报告**。仓库不包含训练数据、训练权重或伪造的研究分数。第一次正式运行需要下载数据并训练。
+这是可运行的实验代码，并包含**LaTeX 报告初稿生成**。它会填入真实结果；尚未完成的实验、作者和分析会明确标注。仓库不包含训练数据、训练权重或伪造的研究分数。第一次正式运行需要下载数据并训练。
 
 ## 最快运行
 
 1. 安装 64 位 Python **3.10 或 3.11（推荐）**；3.12 也支持。安装 NVIDIA 驱动。
 2. 双击 **`SETUP.bat`**：创建本项目自己的 `.venv`，使用二进制包安装 PyTorch 2.5.1 CUDA 11.8 和依赖，执行 GPU 前向/反向检查。已有可用的本项目环境会跳过安装。
 3. 双击 **`SMOKE_TEST.bat`**：几秒到数分钟的小规模完整流程检查。它不需要下载数据，结果会标记为 synthetic，不能写进正式报告。
-4. 双击 **`RUN_ALL.bat`**：下载数据、核验划分、短试验选 λ、冻结协议、训练四组、最终测试、稳健性检查和导出图表。首次数据下载为数 GB，请预留约 **15–25 GB** 磁盘空间；缓存、不同工作区和保留的 ZIP 会额外占空间。
+4. 双击 **`RUN_ALL.bat`**：下载数据、核验划分、短试验选 λ、冻结协议、训练四组、最终测试、稳健性检查、导出图表和生成 LaTeX 初稿。首次数据下载为数 GB，请预留约 **15–25 GB** 磁盘空间；缓存、不同工作区和保留的 ZIP 会额外占空间。
 
 PyTorch 自带 CUDA 运行时，本机 `nvcc` 不参与编译。驱动必须支持所用 PyTorch 运行时；`doctor` 会实际检测。安装通用依赖默认使用清华 PyPI，PyTorch 默认使用官方 CUDA wheel 源：
 
@@ -37,6 +37,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -Cpu
 .\.venv\Scripts\python.exe -m denoise_lab evaluate --robustness
 .\.venv\Scripts\python.exe -m denoise_lab export
 .\.venv\Scripts\python.exe -m denoise_lab benchmark
+.\.venv\Scripts\python.exe -m denoise_lab report
 ```
 
 已有正式数据时，避免进入下载步骤：
@@ -123,8 +124,17 @@ results/
     kodak24_comparison.png
     paired_differences.json
     qualitative_selection.json
-    report_notes.md          # 真实数字及分析提示，需人工写结论
+    report_notes.md          # 真实数字及分析提示
     provenance.json
+  report/
+    main.tex                 # CVPR LaTeX 初稿入口
+    sections/                # 可人工编辑的正文，重建时保留
+    generated/               # 实测表格与宏，重建时更新
+    figures/
+    references.tex
+    analysis_notes.json      # 人工观察，重建时保留
+    report_manifest.json     # 来源哈希、待审核项、实际页数
+    report.pdf               # 仅在主动编译成功后生成
 ```
 
 定性图使用 seed 列表第一项、sigma25 的同一噪声副本，展示原图/噪声图/A/D，以及同一中心裁剪。样例规则为第一个 ID、中间 ID、D 相对 A 退步最大的 ID，失败例不会被隐藏。选择记录会保留；写报告时可再增加预先说明的纹理类别，不只挑好看的图。
@@ -144,6 +154,21 @@ results/
 ```
 
 ## 测试与报告
+
+**报告流程已经接入 `RUN_ALL.bat`。** 也可在还没训练时双击 `BUILD_REPORT.bat`，先生成完整的英文 LaTeX 框架。输出为 `results/report/main.tex`；没有结果的分数显示 `--`，不会凭空补数。先在 `configs/report.json` 填写全组 3–4 人的真实姓名、学号和贡献。该配置与冻结训练配置分开，修改作者不影响续训。
+
+```powershell
+# 只重建初稿，不重新训练，也不需要安装 LaTeX：
+.\.venv\Scripts\python.exe -m denoise_lab report
+# 已安装 Tectonic / TeX Live / MiKTeX 时编译为 PDF：
+.\.venv\Scripts\python.exe -m denoise_lab report --compile
+# 不在 PATH 时指定可执行文件：
+.\.venv\Scripts\python.exe -m denoise_lab report --compile --compiler "C:\tools\tectonic.exe"
+# 一键实验结束后同时编译：
+.\RUN_ALL.bat -CompileReport
+```
+
+`main.tex`、`sections/*.tex`、`references.tex` 以及 `analysis_notes.json` 会保留人工修改；自动表格和图写入 `generated/`、`figures/`。默认不会安装或下载 LaTeX 编译器，可将整个报告目录上传 Overleaf。初始版按 7 页正文组织，参考文献另排；后续改字、改图后要查看编译记录中的实际页数。缺少的实测结果、定性解释和组员贡献必须审核补齐，不能把有占位标记的初稿直接提交。
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v

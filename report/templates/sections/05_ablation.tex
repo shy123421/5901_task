@@ -1,0 +1,16 @@
+\section{Ablation, training behavior and cost}
+The factorial design isolates two interventions. A--B and C--D comparisons hold the gradient setting fixed while adding the oracle noise condition. A--C and B--D comparisons hold conditioning fixed while adding the gradient loss. These comparisons answer a more specific question than comparing several unrelated denoisers with different data and pretraining.
+
+\input{generated/ablation}
+\input{generated/seed_uncertainty}
+\input{generated/training_figure}
+
+The training figure uses the shared unweighted pixel MSE, rather than directly comparing total objectives that contain different gradient weights. Validation monitoring uses a fixed center crop and fixed noise; the protocol records how many validation images are monitored. Pilot curves and final-run curves have different budgets and must not be presented as if they came from one uninterrupted experiment.
+
+\input{generated/runtime}
+\input{generated/benchmark}
+
+\paragraph{Efficiency interpretation.}
+Training-loop time, inference latency and peak allocation measure different aspects of cost. A meaningful latency comparison uses the same hardware, image size, precision, batch size, warm-up and synchronization rules. The recorded benchmark excludes disk access and host/device transfer. Its device must be reported as measured; measurements from another GPU cannot be relabeled as RTX 4060 results. If the benchmark has not run, this draft leaves its values unavailable.
+
+\input{generated/ablation_note}
