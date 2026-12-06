@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Python = '',
     [switch]$Cpu,
     [string]$PipIndex = 'https://pypi.tuna.tsinghua.edu.cn/simple',
@@ -28,11 +28,11 @@ if(-not (Test-Path -LiteralPath $venvPython)){
         }
     }
     if(-not $Python){throw 'Install 64-bit Python 3.10/3.11 (3.12 also supported), or pass -Python C:\path\python.exe'}
-    Invoke-Checked $Python @('-c','import sys,struct; assert (3,10)<=sys.version_info[:2]<(3,13) and struct.calcsize("P")==8, "Need 64-bit Python 3.10-3.12"')
+    Invoke-Checked $Python @('-c','import sys,struct; assert (3,10)<=sys.version_info[:2]<(3,13) and sys.maxsize>2**32')
     Invoke-Checked $Python @('-m','venv','.venv')
 }
 # Reuse a working project environment without reinstalling dependencies.
-$check='import sys, torch, numpy, PIL, skimage, matplotlib; assert (3,10)<=sys.version_info[:2]<(3,13); assert (2,4)<=tuple(map(int,torch.__version__.split("+")[0].split(".")[:2]))<(2,6)'
+$check='import sys, torch, numpy, PIL, skimage, matplotlib; assert (3,10)<=sys.version_info[:2]<(3,13); assert (2,4)<=tuple(map(int,torch.__version__.split(chr(43))[0].split(chr(46))[:2]))<(2,6)'
 & $venvPython -c $check 2>$null
 if($LASTEXITCODE -ne 0){
     Invoke-Checked $venvPython @('-m','pip','install','--upgrade','pip','--index-url',$PipIndex)
