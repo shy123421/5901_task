@@ -1,0 +1,19 @@
+{
+  "cbsd68": {
+    "ids": [
+      "101085",
+      "19021",
+      "196073"
+    ],
+    "rule": "first ID, middle ID, largest D-A PSNR deterioration; one fixed central crop per image",
+    "worst": "196073"
+  },
+  "kodak24": {
+    "ids": [
+      "kodim01",
+      "kodim13"
+    ],
+    "rule": "first ID, middle ID, largest D-A PSNR deterioration; one fixed central crop per image",
+    "worst": "kodim13"
+  }
+}

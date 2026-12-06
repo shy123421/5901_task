@@ -1,0 +1,27 @@
+{
+  "files": {
+    "ablation.png": "2b1a36e881d7add162b4fa7478d455787fe0f4ae5d53776da3ed0ab1bd83bd02",
+    "cbsd68_comparison.png": "b8b602259fecf652f2e230f4ea761ba34ae783fb8c09f1d8ca13a3987d3f2814",
+    "kodak24_comparison.png": "b76351e5eda6c6e355cac597f6fd72e2f86585eb89f0dd210a9dfca13c693f23",
+    "loss.png": "06c0afdbde995a9acb287ff26fea6867b53c13beee2ad04a3a6434f66f8cdca4",
+    "paired_differences.json": "9cc673b8dfab28ed466537beae043aa1929795bade489528c298e6ae844914bf",
+    "per_image.csv": "686a3781f8ccba721becf330a822e2040fe0d3d027395806fae0287cfe8e5efe",
+    "qualitative_selection.json": "4d27b81ce9108f21d401d433961e7f15af48bf954c7393946e9a38fa41ac888a",
+    "report_notes.md": "4aa4cfb4ce7269c00ba7e046b9ca41534f49fcb6cf7d8b724b4fe4391e97182b",
+    "summary.csv": "623335b4bf38b5a6fe02ec9831fbcdf07bab16b62b8dfef47373c65b64d4b14a",
+    "summary.json": "9b93f210732d6e1bb12ff70e6ca9c458f2a841eb1cf3e0e2a01596c825045114"
+  },
+  "inputs": {
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\A_seed42\\metrics.json": "b1275f5095e0c22c1c2420290aa582a299335697c203985b536c7876b154f8f4",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\A_seed43\\metrics.json": "e2bd8bd397540f5bd0d9259a1e2afb419f98bc38522cb1358e07487c3b086759",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\A_seed44\\metrics.json": "534574b86f4c6015ee38c2b0eeed754039505fde2dde4bbeca46b0898c79eb2b",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\B_seed42\\metrics.json": "50ae0d2198181c3d2f81552866565eba32fa5f9aa0844f595c5567719d9d620f",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\C_seed42\\metrics.json": "b4d7a94578d749f4347ab11408e62af25e67b4b49c7707feceb73e01ce96d939",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\D_seed42\\metrics.json": "85f790c995c5ab3c39d98248ef8fed9a6efc7194c436fc6346af3c23fc8d8179",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\D_seed43\\metrics.json": "64fe52a2c550aaa56a877452522a15daf05be24a0d661cde23f9b02647c62313",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\D_seed44\\metrics.json": "a0b64ffe29cf4ebe9e141e28a394ea9488073ada4e8534743c44160642581044",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\NLM\\metrics.json": "70b5f6e52b2a6820d3affe28ea2ac0eb970418ff4ffe9298f7b9b2b3751d850d",
+    "D:\\twoview_project_rtx4060\\5901_task\\results\\test\\NOISY\\metrics.json": "9074279aaaf1ace4c7727686164b8663bef8ab3797dedd7fc1085d06cf19c0ef"
+  },
+  "protocol_sha256": "e6a79eff17177e36b0d22f8af762b54aea65a74c805b95871f3e527ad71f3b99"
+}

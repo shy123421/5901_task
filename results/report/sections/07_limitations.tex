@@ -1,0 +1,22 @@
+\section{Limitations and conclusion}
+\subsection{Applicability and remaining failure modes}
+The additive Gaussian model simplifies real acquisition. Spatially varying, correlated and signal-dependent sensor noise, demosaicing and compression can violate the assumptions. Clean reference images are needed for the training objective and the reported full-reference metrics. Accordingly, this study should not be generalized to all noisy photographs without further evaluation.
+
+Conditioning also assumes access to a useful noise estimate. The main B/D results use oracle information by design; the separate sensitivity experiment provides only the recorded evidence about errors in that information. Local low-contrast structure and repetitive texture can be difficult to distinguish from noise. Whether our gradient penalty helps such cases must be supported by the actual examples, not inferred from the name of the loss.
+
+The experimental protocol controls important sources of variation but does not eliminate all uncertainty. A finite number of clean images, one family of degradations and a limited set of training seeds restrict the claims. Smaller or unbalanced seed counts across variants are disclosed. Hardware-specific timings and tiled inference also need their measurement conditions recorded. More extensive tuning, larger architectures or a real-noise benchmark would be separate experiments.
+
+\input{generated/limitations_note}
+
+\subsection{Conclusion}
+This project tests whether noise-level conditioning and clean-target gradient supervision improve a shared RGB residual denoiser under a fixed protocol. The quantitative tables, controlled comparisons and visual evidence provide the basis for answering that question. The analysis must distinguish denoising improvements, detail preservation, information advantages and computational cost instead of assuming that the combined method is uniformly best.
+
+\input{generated/conclusion_note}
+
+\subsection{Member contributions}
+\input{generated/contributions}
+
+\paragraph{Attribution and reproducibility.}
+DnCNN, FFDNet and FiLM are prior methods cited above. Dataset sources, the pinned CVPR author-kit commit, software versions, seeds and protocol hashes accompany the generated source. Code and drafting were assisted by OpenAI Codex; the group must follow its course policy and review the final interpretations and contribution statements. This document remains an initial draft until the authors have checked the results and the seven-page main-content requirement.
+
+\input{generated/review_checklist}

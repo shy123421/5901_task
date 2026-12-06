@@ -1,0 +1,24 @@
+\begin{abstract}
+\textbf{\ReportStatus.}
+We study RGB image denoising as a trade-off between suppressing synthetic Gaussian noise and preserving image detail. A DnCNN-style residual backbone provides the learned baseline. A controlled $2\times2$ experiment examines noise-level conditioning through channel modulation and a clean-target gradient loss. The intended evaluation uses disjoint clean training, validation and test images, fixed floating-point noise realizations, and matched RGB PSNR and SSIM measurements. Edge errors, flat-region residuals, model size and runtime provide complementary evidence. \input{generated/abstract_results}
+\end{abstract}
+
+\section{Introduction and problem formulation}
+Noise can obscure low-contrast structure while local averaging can remove the structure itself. A visually smooth output therefore need not be a faithful reconstruction. This project investigates that tension using a small, reproducible learning system rather than treating a denoised-looking image as sufficient evidence of success.
+
+We model the observed RGB image as
+\begin{equation}
+y=x+n,\qquad n\sim\mathcal{N}\!\left(0,(\sigma/255)^2 I\right),
+\end{equation}
+where $x\in[0,1]^{H\times W\times3}$ is a clean image and $\sigma$ is expressed in 8-bit intensity units. The output $\hat x$ has the same spatial resolution and channel ordering as $y$. Test inputs remain floating point and are not clipped before restoration. This preserves the stipulated noise distribution, including samples outside $[0,1]$.
+
+\paragraph{Research questions.}
+We ask whether a single model benefits from knowing the noise level, whether a gradient penalty improves detail without retaining noise, and whether these interventions combine constructively. An increase in one image-similarity score does not by itself answer all three questions. We compare matched conditions and inspect failures to distinguish possible gains from trade-offs.
+
+\paragraph{Scope.}
+The principal experiment concerns additive, independent, spatially uniform Gaussian noise on RGB photographs. It does not establish performance on correlated sensor noise, RAW measurements, motion blur or compression artifacts. In the main comparison the conditional variants receive the true synthetic $\sigma$, whereas the blind variants do not. This difference in available information is intentional and is separated from estimated-noise-level tests.
+
+\paragraph{Project contributions.}
+Our work adapts a residual denoiser with intermediate feature conditioning, implements a clean-target Sobel objective, and constructs an auditable experiment with identical sampled inputs and noise across variants. The backbone, conditional modulation and basic denoising ideas are prior work~\cite{dncnn,ffdnet,film}. The group contribution is the implementation, controlled evaluation and interpretation, not a claim to have invented these concepts or achieved state-of-the-art results.
+
+\input{generated/status}

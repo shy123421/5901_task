@@ -1,0 +1,17 @@
+\section{Data and experimental setup}
+\input{generated/datasets}
+DIV2K~\cite{div2k} provides the intended clean training and validation photographs. CBSD68 and Kodak24 are separate color test collections obtained from the recorded FFDNet data source. File lists, RGB modes, encoded-file hashes and decoded-pixel hashes are checked before patch generation. Image-level separation is preserved: different crops of one source image cannot be assigned to different splits.
+
+Training uses cached clean crops drawn only from training images, followed by online random cropping, right-angle rotation and reflection. Fresh noise is sampled for each training example, with $\sigma$ uniformly distributed over $[0,\NoiseMaximum]$. The center-cropped validation inputs and test inputs have persistent, content-addressed floating-point noise arrays. Every method receives the same array for a given image, level and repetition.
+
+\input{generated/settings}
+The short pilot evaluates nonzero gradient weights using variant C. It chooses the highest mean validation RGB PSNR across the recorded validation images and noise levels; a tie chooses the smaller weight. That weight is then shared by C and D. Non-local-means parameters are selected on a recorded validation subset. Test scores are excluded from both choices. The complete protocol is frozen before formal testing.
+
+Adam~\cite{adam} updates the parameters under a cosine learning-rate schedule. The reported primary models are the final-iteration checkpoints, with no early stopping. Checkpoints retain the optimizer, AMP scaler, random states and sampling position. An AMP overflow may skip an optimizer update; iteration count and actual update count are recorded separately rather than silently treated as equivalent.
+
+\paragraph{Measurement conventions.}
+Primary PSNR uses $10\log_{10}(1/\mathrm{MSE})$ after clipping the prediction to $[0,1]$. Raw-output PSNR is retained separately. SSIM~\cite{ssim} uses RGB channels, data range one, an $11\times11$ Gaussian window with standard deviation 1.5, and population covariance. No luminance conversion or border shaving is applied. Numbers from incompatible grayscale or Y-channel protocols are not used as direct rankings.
+
+Edge-gradient MAE and the standard deviation and mean of flat-region output residuals complement global similarity. Region masks depend on the clean target and frozen thresholds, not on a method's prediction. A missing region yields an unavailable measurement, not a fabricated zero. Repetitions are averaged within each image, then images are weighted equally; training-seed variability is summarized separately.
+
+\input{generated/environment}

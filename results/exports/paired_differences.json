@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "cbsd68",
+    "images": 68,
+    "mean_delta": 0.2964962067192457,
+    "note": "Uncertainty across images for one paired training seed, not training-seed uncertainty",
+    "paired_image_bootstrap_95ci": [
+      0.2614115781804036,
+      0.33756422210741316
+    ],
+    "sigma": 25.0,
+    "training_seed": 42
+  },
+  {
+    "dataset": "kodak24",
+    "images": 24,
+    "mean_delta": 0.3952901770139161,
+    "note": "Uncertainty across images for one paired training seed, not training-seed uncertainty",
+    "paired_image_bootstrap_95ci": [
+      0.3424440589757986,
+      0.44904112148413666
+    ],
+    "sigma": 25.0,
+    "training_seed": 42
+  }
+]
